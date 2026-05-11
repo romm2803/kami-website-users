@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Display</title>
+    <link rel="stylesheet" href="productdisplay.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"> <!-- FontAwesome for icons -->
+    <script type="module" src="productdisplay.js"></script>
+</head>
+<body>
+    <a href="index.html">
+        <img src="kami-logo.png" alt="KAMI Logo" class="kami-logo">
+    </a>
+    
+    <div class="product-details-container">
+        <div class="product-image-container">
+            <img id="product-image" src="prodsample.jpg" alt="Product Image" class="product-image">
+        </div>
+
+        <div class="product-info">
+            <div class="product-header">
+                <h1 id="product-name" class="product-name">Product Name</h1>
+                <div class="icon-container">
+                    <i id="heart-icon" class="far fa-heart heart-icon"></i> <!-- Heart icon -->
+                    <i id="reserveIcon" class="fas fa-unlock reserve-icon"></i> <!-- Reserve Icon -->
+                </div>
+            </div>
+
+            <!-- Reserve Item Popup -->
+            <div id="reservePopup" class="popup-overlay" style="display: none;">
+                <div class="popup-content">
+                    <h2>Reserve Item</h2>
+                    <div class="quantity-selector">
+                        <button id="decreaseQty">-</button>
+                        <span id="reserveQty">0</span>
+                        <button id="increaseQty">+</button>
+                    </div>
+                    <div class="popup-buttons">
+                        <button id="closePopup">Back</button>
+                        <button id="confirmReserve">Continue</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-type-container">
+                <div id="product-category" class="category">Category</div>
+                <div id="product-type" class="type">Type</div>
+            </div>
+
+            <p id="product-desc" class="product-description"></p>
+
+            <div class="price-container">
+                <p id="product-price" class="price">₱0</p>
+                <p id="product-price-yen" class="price yen">¥0</p>
+            </div>
+
+            <div class="quantity-container">
+                <button id="minusBtn">-</button>
+                <input type="number" id="quantityInput" value="1">
+                <button id="plusBtn">+</button>                
+            </div>
+
+            <div class="buttons-container">
+                <button class="add-to-cart">Add to Cart</button>
+            </div>                   
+        </div>
+    </div>
+
+    <div class="recommendations-container">
+        <h2>Recommended Products</h2>
+        <button id="scroll-left">‹</button>
+        <div id="recommendation-list" class="recommendation-list"></div>
+        <button id="scroll-right">›</button>
+    </div>
+
+    <!-- Styles -->
+    <style>
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .popup-content {
+            background: #15202b;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            width: 50%;
+            max-width: 500px;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .quantity-selector button {
+            padding: 10px 15px;
+            margin: 0 10px;
+        }
+        .popup-buttons button {
+            margin: 15px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .icon-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .reserve-icon {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+    </style>
+    
+</body>
+</html>

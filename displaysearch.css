@@ -1,0 +1,333 @@
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #192734;
+    color: #ffffff;
+}
+
+/* Container for search results */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Title styling */
+h1 {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+/* Sorting Dropdown */
+.sort-container {
+    text-align: center;
+    margin: 10px auto 20px;
+}
+
+.sort-container label {
+    font-size: 16px;
+    color: white;
+    margin-right: 10px;
+}
+
+#sort-options {
+    background-color: #192734;
+    color: white;
+    border: 1px solid #444;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: border-color 0.3s ease-in-out;
+}
+
+#sort-options:focus {
+    outline: none;
+    border-color: #f03d3d;
+}
+
+/* Search Bar */
+.search-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 20px;
+}
+
+#search-bar {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 10px;
+    outline: none;
+    transition: border-color 0.3s ease-in-out;
+}
+
+#search-bar:focus {
+    border-color: #f03d3d;
+}
+
+/* Search Button */
+#search-btn {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    background-color: #f03d3d;
+    color: white;
+    font-size: 16px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+#search-btn:hover {
+    background-color: #c03030;
+}
+
+/* Product Grid */
+#search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+}
+
+/* Product Card */
+.product-item {
+    background: #1c2b3a;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.product-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Product Image */
+.product-image {
+    width: 100%;
+    height: 250px; 
+    object-fit: cover; 
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.product-item:hover .product-image {
+    transform: scale(1.05);
+}
+
+/* Product Name */
+.product-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 15px 0 10px;
+    transition: color 0.3s ease-in-out;
+}
+
+.product-item:hover .product-name {
+    color: #f03d3d;
+}
+
+/* Description */
+.product-description {
+    font-size: 14px;
+    color: #ffffff;
+    margin: 10px 0;
+}
+
+/* Price Container */
+.price-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.peso {
+    color: #2ecc71; /* Green for Peso */
+}
+
+.yen {
+    color: #f39c12; /* Yellow for Yen */
+}
+
+/* Category and Type Labels */
+.category-type {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px; 
+    padding: 10px;
+    background: #263544; /* Background below the labels */
+    border-radius: 0 0 12px 12px;
+}
+
+.category, .type {
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: transform 0.3s ease-in-out;
+}
+
+.category {
+    background-color: #e74c3c; /* Red for Category */
+}
+
+.type {
+    background-color: #f39c12; /* Yellow for Type */
+}
+
+.category:hover, .type:hover {
+    transform: scale(1.1);
+}
+
+/* Limited Label */
+.limited {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: rgba(231, 76, 60, 0.7); /* Transparent Red */
+    color: white;
+    font-weight: bold;
+    padding: 5px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    backdrop-filter: brightness(1.2); /* Adds a slight shine */
+}
+
+/* Navbar Styles */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+}
+
+/* Logo */
+.logo {
+    width: 125px;
+    height: 125px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Navigation Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li {
+    display: inline;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #f03d3d;
+}
+
+/* Cart Icon */
+.cart-icon {
+    position: absolute;
+    right: 225px;
+    font-size: 24px;
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+    margin-left: 10px;
+}
+
+.cart-icon:hover {
+    color: #f03d3d;
+}
+
+/* Ensure all text is white except for prices */
+.product-item a, 
+.product-item h3, 
+.product-item p, 
+.product-description, 
+.product-stock {
+    color: #ffffff !important;
+}
+
+.peso {
+    color: #2ecc71 !important; /* Green for Peso */
+}
+
+.yen {
+    color: #f39c12 !important; /* Yellow for Yen */
+}
+
+/* Remove all underlines and text decorations */
+a, a:hover, a:visited, a:active {
+    text-decoration: none !important;
+    border: none !important;
+}
+
+/* Ensure no underline on product names, descriptions, and prices */
+.product-name, 
+.product-description, 
+.price-container span, 
+.category, 
+.type, 
+.limited, 
+#sort-options label, 
+#search-bar, 
+#search-btn, 
+h1, 
+p, 
+span {
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .product-item {
+        width: 100%;
+    }
+
+    .logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .cart-icon {
+        right: 20px;
+    }
+}

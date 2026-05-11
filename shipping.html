@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Orders</title>
+    <link rel="stylesheet" href="processing.css">
+    <style>
+        /* Center the title at the top */
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Style the header */
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .logo {
+            height: 120px; /* Slightly bigger for better visibility */
+    position: fixed;
+    top: 10px;
+    left: 20px;
+    z-index: 1001;
+        }
+
+        /* Center the orders container */
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="kami-logo.png" alt="Kami Logo" class="logo" onclick="redirectToHome()">
+    </header>
+    <main>
+        <h2>Shipping Orders</h2>
+        <div id="orders-container">Loading orders...</div>
+    </main>
+    <script>
+        function redirectToHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+    <script type="module" src="shipping.js"></script>
+</body>
+</html>

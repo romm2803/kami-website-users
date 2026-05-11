@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kami Action Figure Collection</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="messages.css">
+    <link rel="stylesheet" href="cartCount.css">
+    <link rel="stylesheet" href="reserveCount.css">
+    <link rel="stylesheet" href="likesCount.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="home.js"></script>
+    <script type="module" src="anilist.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="search.js"></script>
+    <script type="module" src="messages.js"></script>
+    <script type="module" src="cartCount.js"></script>
+    <script type="module" src="reserveCount.js"></script>
+    <script type="module" src="likesCount.js"></script>
+
+    <style>
+        /* Smooth scrolling effect */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Cart icon styling */
+        .cart-icon {
+            font-size: 24px;
+            color: #ffffff;
+            vertical-align: middle;
+            margin-left: 10px;
+            text-decoration: none;
+        }
+
+        .cart-icon:hover {
+            color: #f03d3d; /* Change color on hover */
+        }
+
+        .heart-icon {
+        font-size: 24px;
+        color: red; /* Filled red heart */
+        vertical-align: middle;
+        margin-left: 10px;
+        text-decoration: none;
+                    }
+
+        .heart-icon:hover {
+        opacity: 0.7; /* Slight opacity change on hover */
+                    }
+                    .reserve-icon {
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 5px;
+    color: #fff;
+}
+
+.reserve-icon:hover {
+    color: #ff4500;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <div id="user-display" style="position: absolute; top: 10px; left: 10px; font-size: 18px; color: #fff;">
+                    <!-- Greeting will be inserted here -->
+                </div>
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="displaysearch.html">Figurines</a></li>
+
+                    <!-- About Us Dropdown -->
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn" onclick="toggleDropdown(event, 'about-dropdown')">About Us</a>
+                        <div class="dropdown-content" id="about-dropdown">
+                            <p>
+                                Kami Action Figure Collection is a toys and hobby shop based in the Philippines, 
+                                managed and operated by fellow toy collectors just like you! 
+                                As fellow collectors, we’re here to help you complete your ever-growing collection. 
+                                Everything we collect and offer is strictly genuine products.
+                            </p>
+                        </div>
+                    </li>
+
+                    <!-- Contact Dropdown -->
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn" onclick="toggleDropdown(event, 'contact-dropdown')">Contact</a>
+                        <div class="dropdown-content" id="contact-dropdown">
+                            <div class="contact-item">
+                                <span class="material-icons">home</span>
+                                <p>124 Ligas, City of Malolos, Bulacan, Philippines, 3000</p>
+                            </div>
+                            <div class="contact-item">
+                                <span class="material-icons">phone</span>
+                                <p>0929 871 9032</p>
+                            </div>
+                            <div class="contact-item">
+                                <span class="material-icons">email</span>
+                                <p>johngodwindelacruz1704@gmail.com</p>
+                            </div>
+                            <div class="contact-item">
+                                <a href="https://www.facebook.com/kamiactionfigurecollection" target="_blank">
+                                    <span class="material-icons">facebook</span> Facebook Page
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="reviews.html">Reviews</a></li>
+
+                    <li>
+                        <input type="text" id="index-search-bar" placeholder="Search for products...">
+                        <button id="index-search-btn">🔍</button>
+                    </li>
+
+                    <li><a href="#" id="account-link">Account</a></li>
+                    <li>
+                        <a href="likes.html" class="heart-icon">
+                            <span class="material-icons">favorite</span> <!-- Heart icon -->
+                            <span id="likes-count" style="display: none;">0</span>
+                        </a>                        
+                    </li>
+                    <li>
+                        <a href="reserve.html" class="reserve-icon">
+                            <span class="material-icons">lock</span>
+                            <span id="reserve-count" style="display: none;">0</span>
+                        </a>                        
+                    </li>                    
+                    <li>
+                        <a href="cart.html" class="cart-icon">
+                            <span class="material-icons">shopping_cart</span>
+                            <span id="cart-count" style="display: none;">0</span>
+                        </a>                        
+                    </li>
+                </ul>
+            </nav>
+            <img src="" class="" onclick="menutoggle()">
+        </div>
+
+        <div class="row">
+            <div class="col-2">
+                <h1>Bring your favorite anime<br>to life with Kami Figurines!</h1>
+                <p>Transform your space with the artistry and detail of Kami Anime Figurines,<br>
+                   where every character tells a story and every collection becomes a masterpiece.</p>
+                <a href="#anime" class="btn">Explore Now &#10154;</a>
+            </div>
+            <div class="col-2">
+                <img src="kami-logo.png" alt="Kami Logo">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    
+
+    function toggleDropdown(event, dropdownId) {
+        event.preventDefault();
+        const dropdown = document.getElementById(dropdownId);
+        dropdown.classList.toggle("active");
+
+        // Close when clicking outside
+        document.addEventListener("click", function closeDropdown(e) {
+            if (!event.target.closest(".dropdown")) {
+                dropdown.classList.remove("active");
+                document.removeEventListener("click", closeDropdown);
+            }
+        });
+    }
+</script>
+
+
+<!-- TRENDING ANIMES (Moved Above Featured Products) -->
+<div class="small-container" id="anime">
+    <h2 class="title title-trending-animes">Trending Animes</h2>
+    <div class="dropdown-container">
+        <label for="anime-filter">Sort by:</label>
+        <select id="anime-filter">
+            <option value="trending">Trending Animes</option>
+            <option value="top10">Top 10 Animes of All Time</option>
+        </select>
+    </div>
+    <div class="anime-scroll-container">
+        <div id="anime-list" class="anime-container">
+            <!-- Animes will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- FEATURED PRODUCTS (Now Scrolls Left & Right) -->
+<div class="small-container" id="featured-products">
+    <h2 class="title">Featured Products</h2>
+    <div class="scroll-container">
+        <div class="scroll-wrapper" id="featured-products-list">
+            <!-- Featured Products will load here -->
+        </div>
+    </div>
+</div>
+
+<!-- BASED ON YOUR LIKES -->
+<div class="small-container">
+    <h2 class="title">For you</h2>
+    <div id="liked-products" class="based-on-likes-wrapper">
+        <!-- Liked products will load here -->
+    </div>
+</div>
+
+<!-- COLLABORATIVE PURCHASES -->
+<div class="small-container">
+    <h2 class="title">What others are buying</h2>
+    <div id="collaborative-purchases-container" class="collaborative-purchases-wrapper">
+        <!-- Collaborative Purchases will load here -->
+    </div>
+</div>
+
+<style>
+    /* Based on Your Likes - Horizontal Scroll */
+.based-on-likes-wrapper {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 15px;
+    padding: 10px;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.based-on-likes-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.based-on-likes-wrapper > div {
+    flex: 0 0 auto;
+    width: 250px; /* Adjust the width of each product card */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.based-on-likes-wrapper > div:hover {
+    transform: scale(1.05);
+}
+
+        /* Featured Products - Horizontal Scroll */
+    .scroll-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+    
+    .scroll-wrapper {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        gap: 15px;
+        padding: 10px;
+        white-space: nowrap;
+        width: 100%;
+    }
+    
+    .scroll-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .scroll-btn {
+        position: absolute;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        font-size: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+    }
+    
+    .left {
+        left: 0;
+    }
+    
+    .right {
+        right: 0;
+    }
+    
+    /* Trending Anime Clickable */
+    .anime-container p {
+        cursor: pointer;
+        color: #ffff;
+        font-weight: bold;
+    }
+
+    .anime-container p:hover {
+        text-decoration: underline;
+    }
+</style>
+
+
+<!-- AVAILABLE PRODUCTS -->
+<div class="small-container">
+    <h2 class="title">Available Products</h2>
+    <div id="product-list" class="product-container">
+        <!-- Products from Firestore will load here -->
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="footer-col-1">
+                <h3>Download Our App</h3>
+                <p>Download App for Android and iOS mobile phone.</p>
+                <div class="app-logo">
+                </div>
+            </div>
+            <div class="footer-col-2">
+                <img src="">
+                <p>Our purpose is to bring your favorite anime to life with Kami Collections!</p>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">Copyright 2025 - Oopsies</p>
+    </div>
+</div>
+
+<!-- TOGGLE MENU SCRIPT -->
+<script>
+    var MenuItems = document.getElementById("MenuItems");
+
+    MenuItems.style.maxHeight = "0px";
+
+    function menutoggle(){
+        if (MenuItems.style.maxHeight === "0px") {
+            MenuItems.style.maxHeight = "200px";
+        } else {
+            MenuItems.style.maxHeight = "0px";
+        }
+    }
+</script>
+
+<script>
+    // Scroll Function for Featured Products
+    function scrollFeatured(direction) {
+        const container = document.getElementById("featured-products-list");
+        const scrollAmount = 300; // Adjust for smooth scrolling
+        container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+
+    // Trending Anime Click Event
+    function displayAnimes(list) {
+        document.getElementById("anime-list").innerHTML = list.map(anime => 
+            `<p onclick="redirectToCategory('${anime}')">⭐ ${anime}</p>`
+        ).join("");
+    }
+
+    function redirectToCategory(animeName) {
+        window.location.href = `displaysearch.html?query=${encodeURIComponent(animeName)}`;
+    }
+
+    const trendingAnimes = ["Solo Leveling", "Jujutsu Kaisen", "One Piece", "Demon Slayer",
+                            "Attack on Titan", "Chainsaw Man", "Tokyo Revengers", "Mushoku Tensei",
+                            "Bleach: TYBW", "Oshi no Ko"];
+    
+    const top10Animes = ["Fullmetal Alchemist: Brotherhood", "Attack on Titan", "Death Note",
+                         "One Piece", "Steins;Gate", "Code Geass", "Cowboy Bebop",
+                         "Hunter x Hunter", "Your Lie in April", "Neon Genesis Evangelion"];
+
+    displayAnimes(trendingAnimes);
+
+    document.getElementById("anime-filter").addEventListener("change", function() {
+        displayAnimes(this.value === "trending" ? trendingAnimes : top10Animes);
+    });
+</script>
+
+<!-- AUTHENTICATION DISPLAY SCRIPT -->
+<script type="module">
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, collection } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+    import { app, db } from "./firebase-config.js";
+
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            try {
+                const userRef = doc(collection(db, "Users"), user.uid);
+                const userSnap = await getDoc(userRef);
+
+                if (userSnap.exists()) {
+                    const userName = userSnap.data().userName;
+                    const userDisplay = document.getElementById("user-display");
+                    userDisplay.innerHTML = `<span>Welcome, ${userName}!</span>`;
+                } else {
+                    console.log("User document not found.");
+                }
+            } catch (error) {
+                console.error("Error fetching user data:", error);
+            }
+        } else {
+            console.log("No user signed in.");
+        }
+    });
+</script>
+
+
+</body>
+</html>

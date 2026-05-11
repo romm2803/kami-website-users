@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Kami</title>
+    <link rel="stylesheet" href="displaysearch.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="displaysearch.js"></script>
+    <script type="module" src="search.js"></script>
+
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <!-- Clickable Logo -->
+    <a href="index.html">
+        <img src="kami-logo.png" alt="Kami Logo" class="logo">
+    </a>
+
+    <!-- Search Bar and Cart Icon -->
+    <div class="search-container">
+        <input type="text" id="search-bar" placeholder="Search for products...">
+        <button type="button" id="search-btn" onclick="redirectToSearch()">🔍</button>
+    </div>
+</nav>
+
+<!-- Search Results Container -->
+<div class="container">
+    <h1 id="search-title">Search Results</h1>
+
+    <!-- Sorting Dropdown -->
+    <div class="sort-container">
+        <label for="sort-options">Sort by:</label>
+        <select id="sort-options">
+            <option value="low-to-high">Price: Low to High</option>
+            <option value="high-to-low">Price: High to Low</option>
+            <option value="a-z">Name: A-Z</option>
+            <option value="z-a">Name: Z-A</option>
+        </select>
+    </div>
+
+    <!-- Products Display -->
+    <div class="small-container">
+        <div id="search-results" class="product-container">
+            <!-- Products from Firestore will load here -->
+        </div>
+    </div>
+</div>
+
+<script>
+    function redirectToSearch() {
+        const searchQuery = document.getElementById("search-bar").value.trim();
+        if (searchQuery) {
+            window.location.href = `displaysearch.html?query=${encodeURIComponent(searchQuery)}`;
+        }
+    }
+</script>
+
+</body>
+</html>

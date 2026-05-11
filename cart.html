@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="cart.css">
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="cart.js"></script>
+</head>
+<body>
+
+    <!-- Floating KAMI Logo -->
+    <div class="kami-logo" onclick="redirectToHome()">
+        <img src="kami-logo.png" alt="KAMI Logo">
+    </div>
+
+    <!-- Centered Cart Title -->
+    <h1 class="cart-title">Your Cart</h1>
+    <p id="empty-cart-message" style="display: none;">Your cart is empty.</p>
+    
+    <div class="cart-container">
+        <div id="cart-items" class="cart-items">
+            <!-- Cart items will be inserted here -->
+        </div>        
+        
+        <!-- Order Summary Section -->
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            <div id="summary-items"></div>
+            <hr>
+            <p><strong>Total: ₱<span id="total-price">0</span></strong></p>
+        </div>
+    </div>    
+
+    <script>
+        function redirectToHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+    
+
+<button id="checkout-btn" class="checkout-btn" disabled>Checkout</button>
+
+</body>
+</html>

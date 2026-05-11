@@ -1,0 +1,140 @@
+/* Set the website background color */
+body {
+    background-color: #15202b;
+    color: #ffffff; /* Adjust text color for better visibility */
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 80%;
+    margin: 20px auto;
+    text-align: center;
+}
+
+h1 {
+    color: white;
+}
+
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Ensure the product-card is relative for positioning */
+.product-card {
+    position: relative;
+    background-color: #1c2938;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    width: 200px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Wrapper around the image to position labels */
+.product-image-container {
+    position: relative;
+    width: 100%;
+    display: inline-block;
+}
+
+/* Ensure the image takes full width */
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+.product-card h3, .product-card p {
+    color: #ffffff;
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Sticky Logo */
+.kami-logo {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: 100px; /* Adjust size as needed */
+    z-index: 1000;
+}
+
+.kami-logo img {
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+}
+
+/* Adjust header padding to avoid overlap */
+.header {
+    padding-top: 120px; /* Ensures content doesn't overlap with fixed logo */
+}
+
+.product-image-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* Category & Type Labels - Move to Lower Left */
+.category-type-labels {
+    position: absolute;
+    bottom: 8px;
+    left: 8px; /* Changed from right to left */
+    display: flex;
+    gap: 5px;
+}
+
+.category-label {
+    background-color: red;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.type-label {
+    background-color: yellow;
+    color: black;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* "Limited" Badge - Upper Left */
+.limited-label {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(255, 0, 0, 0.7); /* Transparent Red */
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.6); /* Glow Effect */
+    animation: shine 2s infinite alternate;
+}
+
+/* Shiny Effect */
+@keyframes shine {
+    0% {
+        opacity: 0.8;
+        box-shadow: 0 0 8px rgba(255, 0, 0, 0.6);
+    }
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.9);
+    }
+}

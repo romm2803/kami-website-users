@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="checkout.css">
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="checkout.js"></script>
+</head>
+<body>
+
+    <!-- Floating KAMI Logo -->
+    <header>
+        <img id="kamiLogo" src="kami-logo.png" alt="KAMI Logo" onclick="redirectToHome()">
+    </header>
+
+    <!-- Main Checkout Container -->
+    <div class="checkout-container">
+
+        <!-- Left Section: Address & Checkout Items -->
+        <div class="left-section">
+            <h2>Select Address</h2>
+            <select id="addressDropdown">
+                <option value="">Choose an Address</option>
+            </select>
+            <button id="addAddressBtn">Add Address</button>
+
+            <h2>Items in Your Order</h2>
+            <div id="checkoutProducts"></div>
+
+            <h2>Message for Seller (Optional)</h2>
+            <textarea id="messageForSeller" placeholder="Leave a message for seller..."></textarea>
+        </div>
+
+        <!-- Right Section: Payment, Discounts & Order Summary -->
+        <div class="right-section">
+            <h2>Payment Method</h2>
+            <div id="paymentOptions">
+                <label><input type="radio" name="payment" value="qrph"> GCash QR</label>
+            </div>
+
+            <h2>Discounts</h2>
+            <select id="voucherCode">
+                <option value="">Select a Voucher</option>
+            </select>
+            <button id="applyVoucher">Apply</button>
+
+            <!-- Discount Applied -->
+            <div id="discountApplied"></div>
+
+            <h2>Order Summary</h2>
+            <div id="orderSummary">
+                <div id="summary-items"></div>
+            </div>
+
+            <hr>
+            <p id="subtotal"><strong>Subtotal (0 Items): ₱<span id="subtotal-price">0.00</span></strong></p>
+            <div id="voucherDiscount" style="display: none;">
+                <p><strong>Voucher: -₱<span id="voucher-discount">0.00</span></strong></p>
+            </div>
+            <p><strong>Total: ₱<span id="total-price">0.00</span></strong></p>
+            <button id="placeOrderBtn" class="checkout-btn" disabled>Place Order</button>            
+        </div>
+    </div>
+
+    <!-- Payment Popup -->
+    <div id="paymentPopup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <h2>Scan QR Code to Pay</h2>
+            <img src="qrcode-removebg-preview.png" alt="QR Code" class="qr-code" />
+            <div class="gcash-info">
+                <img src="gcash.jpg" alt="GCash" class="gcash-logo" />
+                <span>09178711817</span>
+            </div>
+            <input type="text" id="gcashRefInput" placeholder="Transaction Reference Number..." />
+            <button id="verifyPaymentBtn">Verify</button>
+            <button id="cancelOrderBtn" class="cancel-btn">Cancel Order</button>
+        </div>
+    </div>
+
+    <script>
+        function redirectToHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

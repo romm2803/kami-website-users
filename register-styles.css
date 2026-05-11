@@ -1,0 +1,97 @@
+/* Background */
+body {
+    background-color: #15202b;
+}
+
+/* White Text */
+.text-white {
+    color: white;
+}
+
+/* Centered Register Box */
+/* .register-container {
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(10px); 
+    border-radius: 12px;
+    padding: 40px;
+    width: 400px;
+} */
+
+/* Button */
+.button {
+    background-color: #192734;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    background-color: #22303c;
+    color: white;
+}
+
+/* Logo */
+#logo-img {
+    max-width: 50%;
+    height: auto;
+    margin-bottom: 1.5rem;
+}
+
+/* Input Fields */
+.input-field {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+}
+
+/* Adjust text field focus */
+.input-field:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-content {
+    background: #fff;
+    padding: 30px;
+    width: 600px;
+    max-height: 80vh;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.popup-text {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    text-align: left;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+}
+
+button {
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .register-container {
+        width: 90%;
+    }
+}

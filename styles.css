@@ -1,0 +1,59 @@
+/* Background */
+body {
+    background-color: #15202b;
+}
+
+/* White Text */
+.text-white {
+    color: white;
+}
+
+/* Centered Login Box */
+/* .login-container {
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(10px); 
+    border-radius: 12px;
+    padding: 40px;
+    width: 400px;
+}  */
+
+/* Button */
+.button {
+    background-color: white;
+    color: black;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    background-color: #f8f9fa;
+    color: black;
+}
+
+/* Logo */
+#logo-img {
+    max-width: 50%;
+    height: auto;
+    margin-bottom: 1.5rem;
+}
+
+/* Input Fields */
+.input-field {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+}
+
+/* Adjust text field focus */
+.input-field:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .login-container {
+        width: 90%;
+    }
+}

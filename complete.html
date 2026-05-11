@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed Orders</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #15202b;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Center the title at the top */
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Style the header */
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+        }
+
+        /* Center the orders container */
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        #orders-container {
+            width: 80%;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 15px;
+            background-color: #1c2a3a;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Order Item */
+        .order-item {
+            padding: 15px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .order-item h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .order-item p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        /* Items List */
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Item Box */
+        .item-box {
+            display: flex;
+            align-items: center;
+            background-color: #253341;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+            flex-direction: column;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Rating Section */
+        .rating-section {
+            margin-top: 15px;
+        }
+
+        .rating-prompt {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .feedback-input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            gap: 5px;
+            margin-top: 1px;
+        }
+
+        .star {
+            font-size: 24px;
+            cursor: pointer;
+            color: yellow;
+        }
+
+        .star.filled {
+            color: yellow;
+        }
+
+        .submit-rating {
+            margin-top: 10px;
+            padding: 5px 10px;
+            border: none;
+            background-color: #f39c12;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .review-input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="kami-logo.png" alt="Kami Logo" class="logo" onclick="redirectToHome()">
+    </header>
+    <main>
+        <h2>Completed Orders</h2>
+        <div id="orders-container">
+            <!-- Example Order Item with Star Rating -->
+            <div class="order-item">
+                <h3>Product Name</h3>
+                <div class="items-list">
+                    <div class="item-box">
+                        <div class="product-details">
+                            <img src="path/to/product-image.jpg" alt="Product Image" class="product-image">
+                            <div class="product-info">
+                                <p>Product Description</p>
+                                <p>$20.00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Star Rating for this Product -->
+                    <div class="rating-section">
+                        <p class="rating-prompt">Rate this product:</p>
+                        <div class="star-rating" data-product-id="123">
+                            <span class="star" data-star="1" onclick="rateProduct('123', 1)">☆</span>
+                            <span class="star" data-star="2" onclick="rateProduct('123', 2)">☆</span>
+                            <span class="star" data-star="3" onclick="rateProduct('123', 3)">☆</span>
+                            <span class="star" data-star="4" onclick="rateProduct('123', 4)">☆</span>
+                            <span class="star" data-star="5" onclick="rateProduct('123', 5)">☆</span>
+                        </div>
+                    </div>
+                    <!-- Review Section -->
+                    <textarea class="review-input" placeholder="Leave a review..."></textarea>
+                    <button class="submit-rating">Submit Rating</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        function redirectToHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+    <script type="module" src="complete.js"></script>
+</body>
+</html>

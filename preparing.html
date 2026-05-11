@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preparing Orders</title>
+    <link rel="stylesheet" href="processing.css">
+</head>
+<body>
+    <header>
+        <a href="index.html">
+            <img src="kami-logo.png" alt="Kami Logo" class="logo">
+        </a>
+    </header>
+    <main>
+        <h1>Preparing Orders</h1>
+        <div id="orders-container">
+            <p>Loading orders...</p>
+        </div>
+    </main>
+    <style>
+        /* Center the title at the top */
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Style the header */
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .logo {
+            height: 120px; /* Slightly bigger for better visibility */
+    position: fixed;
+    top: 10px;
+    left: 20px;
+    z-index: 1001;
+        }
+
+        /* Center the orders container */
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+    </style>
+    <script src="preparing.js" type="module"></script>
+</body>
+</html>

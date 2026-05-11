@@ -1,0 +1,100 @@
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #15202b; /* Background color for the page */
+    color: white; /* Text color */
+}
+
+/* Floating Logo */
+#kami-logo {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 100px; /* Smaller width for logo */
+    height: 100px; /* Smaller height for logo */
+    cursor: pointer;
+    z-index: 1000; /* Ensures it stays on top of other content */
+    transition: top 0.3s ease, left 0.3s ease; /* Smooth animation */
+}
+
+/* Ensure the logo image also respects the size */
+#kami-logo img {
+    width: 100%; /* Ensures the image takes up the full width of its container */
+    height: 100%; /* Ensures the image takes up the full height of its container */
+    object-fit: contain; /* Ensures the image fits within the container */
+}
+
+/* Main content container */
+main {
+    padding: 20px;
+    text-align: center;
+}
+
+/* Page title */
+#page-title {
+    margin-top: 50px;
+    font-size: 2em;
+}
+
+/* Reviews container */
+#reviews-container {
+    margin-top: 30px;
+    text-align: left;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Individual review styling */
+.review {
+    margin-bottom: 30px;
+    background-color: #1c2a34; /* Slightly lighter background for review boxes */
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Review title */
+.review h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+/* Star rating styling */
+.review .stars {
+    font-size: 24px;
+    color: yellow; /* Yellow color for stars */
+}
+
+/* Username styling */
+.review .user-name {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Created at styling */
+.review .created-at {
+    color: gray;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+/* Add responsiveness for smaller screen sizes */
+@media (max-width: 768px) {
+    #kami-logo {
+        top: 15px;
+        left: 15px;
+        width: 50px; /* Adjust logo size on smaller screens */
+        height: 50px;
+    }
+
+    #page-title {
+        font-size: 1.8em; /* Adjust title size on smaller screens */
+    }
+
+    .review {
+        padding: 10px; /* Adjust review box padding on smaller screens */
+    }
+}
